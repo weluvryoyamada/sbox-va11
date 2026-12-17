@@ -8,7 +8,7 @@ Reads assets at runtime from your own Steam install (app 447530). No game files 
 - `build.bat` has not been run on Windows.
 
 ## Install
-You need s&box and VA-11 Hall-A, both from Steam.
+You need s&box and VA-11 Hall-A OWNED, both from Steam.
 
 1. Open `va11halla/.sbproj` in the s&box editor once. This compiles the cutout shader.
 2. Run `build.bat`. It finds s&box and copies the mount into `sbox\mounts\va11halla`.
@@ -54,4 +54,4 @@ Props are flat two-sided cutouts with box collision, drawn unlit. Size is 0.25 u
 - Feet anchoring assumes sprite origin (0.5, 1) is bottom centre.
 
 ## Not done
-Dialogue and script, fonts, the drink-mixing minigame, rooms, QOI/BZ2 texture pages (newer GameMaker only).
+Dialogue and script, fonts, the drink-mixing minigame, rooms, QOI/BZ2 texture pages (newer GameMaker only). I might not even finish this lmfao.
