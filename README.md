@@ -1,4 +1,4 @@
-# VA-11 Hall-A mount for s&box (prototype)
+# VA-11 Hall-A mount for s&box (Test Mount)
 
 Reads assets at runtime from your own Steam install (app 447530). No game files are included.
 
@@ -45,13 +45,6 @@ Props are flat two-sided cutouts with box collision, drawn unlit. Size is 0.25 u
 | sounds/NAME.vsnd | embedded, audio group and streamed sounds |
 | music/NAME.vsnd | loose .ogg files no sound entry points to |
 | characters/NAME.prefab | billboard props for tall sprites |
-
-## Guesses to check on the real game
-- "Character" means at least 128 px tall and taller than wide. Expect some false hits.
-- Prefabs start on frame 0 with playback stopped; sprite assets default to 8 fps.
-- Looping is on for streamed files and names starting with "mus".
-- The cutout shader and models have not been compiled or seen in game.
-- Feet anchoring assumes sprite origin (0.5, 1) is bottom centre.
 
 ## Not done
 Dialogue and script, fonts, the drink-mixing minigame, rooms, QOI/BZ2 texture pages (newer GameMaker only). I might not even finish this lmfao.
