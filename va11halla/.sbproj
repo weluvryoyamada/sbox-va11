@@ -1,0 +1,18 @@
+{
+  "Title": "VA-11 Hall-A",
+  "Type": "mount",
+  "Org": "local",
+  "Ident": "va11halla",
+  "Schema": 1,
+  "IncludeSourceFiles": false,
+  "Resources": null,
+  "PublishUsedAssetsOnly": false,
+  "PackageReferences": [],
+  "EditorReferences": null,
+  "Mounts": [ "va11halla" ],
+  "IsStandaloneOnly": false,
+  "Metadata": {
+    "ParentPackage": "facepunch.sandbox",
+    "StartupScene": "scenes/sandbox.scene"
+  }
+}
