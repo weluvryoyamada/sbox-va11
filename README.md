@@ -6,9 +6,8 @@
 Reads assets at runtime from your own Steam install (app 447530). No game files are included.
 
 ## Status
-- Data file reader: tested on a small synthetic file only, not on the real game.
-- s&box side: written against the current engine source, never compiled or run.
-- `build.bat` has not been run on Windows.
+- Sprites loadable.
+- Minigame/gameplay mechanics planned.
 
 ## Install
 You need s&box and VA-11 Hall-A OWNED, both from Steam.
