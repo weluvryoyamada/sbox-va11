@@ -12,9 +12,8 @@ Reads assets at runtime from your own Steam install (app 447530). No game files 
 ## Install
 You need s&box and VA-11 Hall-A OWNED, both from Steam.
 
-1. Open `va11halla/.sbproj` in the s&box editor once. This compiles the cutout shader.
-2. Run `build.bat`. It finds s&box and copies the mount into `sbox\mounts\va11halla`.
-3. Restart s&box.
+1. Run `build.bat`. It finds s&box and copies the mount into `sbox\mounts\va11halla`.
+2. Restart s&box.
 
 If s&box isn't found: `build.bat "D:\SteamLibrary\steamapps\common\sbox"`
 

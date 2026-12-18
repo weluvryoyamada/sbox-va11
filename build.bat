@@ -21,17 +21,12 @@ if not exist "%SBOX%\" goto :notfound
 set "DEST=%SBOX%\mounts\va11halla"
 echo Installing to "%DEST%"
 
-rem Clear old source so removed files don't linger. A compiled shader already there is kept.
+rem Clear old source so removed files don't linger.
 if exist "%DEST%\Code\" rmdir /s /q "%DEST%\Code"
+if exist "%DEST%\Assets\" rmdir /s /q "%DEST%\Assets"
 xcopy "%SRC%" "%DEST%\" /e /i /y /q >nul
 if errorlevel 1 goto :copyfailed
 
-if exist "%DEST%\Assets\shaders\va11halla_cutout.shader_c" goto :done
-echo.
-echo NOTE: the cutout shader is not compiled yet, so props may look pink or invisible.
-echo Open va11halla\.sbproj in the s&box editor once, then run build.bat again.
-
-:done
 echo Done. Restart s^&box.
 exit /b 0
 

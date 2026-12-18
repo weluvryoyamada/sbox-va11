@@ -31,13 +31,16 @@ internal sealed class CutoutModel( string dataPath, GameMakerData data, PageItem
 		var pixels = GameMakerData.Trim( canvas, canvasWidth, canvasHeight, out var width, out var height );
 		if ( pixels is null ) return null;
 
-		var material = Material.Create( $"{Path}.vmat", "shaders/va11halla_cutout.shader" );
-		material.Set( "Color", Texture.Create( width, height ).WithData( pixels ).Finish() );
+		// The engine's own shader, so nothing has to be compiled. Pixels with half or less alpha are cut out.
+		var material = Material.Create( $"{Path}.vmat", "shaders/complex.shader" );
+		material.SetFeature( "F_ALPHA_TEST", 1 );
+		material.SetFeature( "F_RENDER_BACKFACES", 1 );
+		material.Set( "g_tColor", Texture.Create( width, height ).WithData( pixels ).Finish() );
 
 		var scale = MathF.Min( UnitsPerPixel, MaxSize / Math.Max( width, height ) );
 		float half = width * scale / 2, tall = height * scale;
 
-		// Faces +X and stands on its origin. The shader draws both sides.
+		// Faces +X and stands on its origin. The material draws both sides.
 		var normal = new Vector3( 1, 0, 0 );
 		var tangent = new Vector3( 0, 1, 0 );
 		var vertices = new List<Vertex>
