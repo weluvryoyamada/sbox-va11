@@ -97,23 +97,6 @@ public sealed class GameMount : BaseGameMount
 		if ( missing > 0 ) Log.Warning( $"{missing} texture pages use a format this mount can't decode" );
 		Log.Info( $"VA-11 Hall-A: {data.Sprites.Count} sprites, {data.Backgrounds.Count} backgrounds, {data.Sounds.Count} sounds (bytecode {data.BytecodeVersion})" );
 
-		// A full name list for browsing, written next to s&box's other data files. Failing to write it is harmless.
-		try
-		{
-			var lines = new List<string> { "# sprites (name, frames, width x height)" };
-			lines.AddRange( data.Sprites.Select( x => $"{x.Name}\t{x.Frames.Count}\t{x.Width}x{x.Height}" ) );
-			lines.Add( "# backgrounds" );
-			lines.AddRange( data.Backgrounds.Select( x => x.Name ) );
-			lines.Add( "# sounds" );
-			lines.AddRange( data.Sounds.Select( x => x.Name ) );
-			FileSystem.Data.WriteAllText( "va11halla_names.txt", string.Join( "\n", lines ) );
-			Log.Info( "VA-11 Hall-A: wrote the name list to va11halla_names.txt in the s&box data folder" );
-		}
-		catch ( Exception e )
-		{
-			Log.Warning( $"Couldn't write the name list: {e.Message}" );
-		}
-
 		IsMounted = true;
 		return Task.CompletedTask;
 	}
